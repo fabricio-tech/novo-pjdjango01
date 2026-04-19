@@ -1,0 +1,18 @@
+<h1>Produtos</h1>
+
+<form method="GET" action="/buscar/">
+    <input type="text" name="q">
+    <button type="submit">Buscar</button>
+</form>
+
+<a href="/novo/">Novo Produto</a>
+
+<ul>
+    {% for produto in produtos %}
+        <li>
+            {{ produto.nome }} - {{ produto.preco }}
+            <a href="/editar/{{ produto.id }}">Editar</a>
+            <a href="/deletar/{{ produto.id }}">Excluir</a>
+        </li>
+    {% endfor %}
+</ul>
